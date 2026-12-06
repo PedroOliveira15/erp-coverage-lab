@@ -1,0 +1,90 @@
+[
+  {
+    "scenario": "Endereço coberto",
+    "request": {
+      "postalCode": "00000-100",
+      "number": 120
+    },
+    "status": 200,
+    "contentType": "application/json",
+    "response": {
+      "covered": true
+    }
+  },
+  {
+    "scenario": "Fora da cobertura",
+    "request": {
+      "postalCode": "00000-100",
+      "number": 250
+    },
+    "status": 200,
+    "contentType": "application/json",
+    "response": {
+      "covered": false
+    }
+  },
+  {
+    "scenario": "ERP indisponível",
+    "request": {
+      "postalCode": "00000-900",
+      "number": 120
+    },
+    "status": 503,
+    "contentType": "application/problem+json",
+    "response": {
+      "detail": "Não foi possível confirmar a cobertura. Tente novamente mais tarde.",
+      "instance": "/api/coverage",
+      "status": 503,
+      "title": "Consulta de cobertura indisponível",
+      "code": "ERP_UNAVAILABLE"
+    }
+  },
+  {
+    "scenario": "Timeout do ERP",
+    "request": {
+      "postalCode": "00000-901",
+      "number": 120
+    },
+    "status": 503,
+    "contentType": "application/problem+json",
+    "response": {
+      "detail": "Não foi possível confirmar a cobertura. Tente novamente mais tarde.",
+      "instance": "/api/coverage",
+      "status": 503,
+      "title": "Consulta de cobertura indisponível",
+      "code": "ERP_UNAVAILABLE"
+    }
+  },
+  {
+    "scenario": "Resposta incompleta do ERP",
+    "request": {
+      "postalCode": "00000-902",
+      "number": 120
+    },
+    "status": 503,
+    "contentType": "application/problem+json",
+    "response": {
+      "detail": "Não foi possível confirmar a cobertura. Tente novamente mais tarde.",
+      "instance": "/api/coverage",
+      "status": 503,
+      "title": "Consulta de cobertura indisponível",
+      "code": "ERP_UNAVAILABLE"
+    }
+  },
+  {
+    "scenario": "Endereço inválido",
+    "request": {
+      "postalCode": "00000-100",
+      "number": 0
+    },
+    "status": 400,
+    "contentType": "application/problem+json",
+    "response": {
+      "detail": "Informe um CEP de oito dígitos e um número de imóvel positivo.",
+      "instance": "/api/coverage",
+      "status": 400,
+      "title": "Endereço inválido",
+      "code": "INVALID_ADDRESS"
+    }
+  }
+]
